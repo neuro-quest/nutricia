@@ -26,7 +26,7 @@
             background-color: #EEE9F2;
             width: 100%;
             max-width: 412px;
-            min-height: 750px;
+            min-height: 780px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -34,7 +34,7 @@
             position: relative;
         }
 
-        /* Шапка игры */
+        /* Шапка */
         .header {
             text-align: left;
             margin-bottom: 25px;
@@ -51,9 +51,9 @@
             letter-spacing: 1px;
         }
 
-        /* Прогресс-бар */
+        /* Прогресс */
         .progress-container {
-            margin-bottom: 40px;
+            margin-bottom: 35px;
         }
         .progress-text {
             display: flex;
@@ -74,7 +74,7 @@
             transition: width 0.3s ease;
         }
 
-        /* Контентная зона */
+        /* Контент */
         .content {
             flex-grow: 1;
             display: flex;
@@ -107,7 +107,14 @@
             margin-bottom: 8px;
         }
 
-        /* Поля ввода (Инпуты) */
+        .hint-text {
+            font-size: 14px;
+            color: #000000;
+            margin-top: 25px;
+            line-height: 1.3;
+        }
+
+        /* Инпуты */
         .input-box {
             background-color: #FFFEFE;
             border-radius: 15px;
@@ -135,7 +142,37 @@
             font-weight: bold;
         }
 
-        /* Стилизация Кнопок */
+        /* Блок проверки ответов на Экране 8 */
+        .review-box {
+            background-color: #FFFEFE;
+            border-radius: 15px;
+            padding: 25px 20px;
+            margin-top: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .review-item {
+            margin-bottom: 15px;
+            border-bottom: 1px solid #EEE9F2;
+            padding-bottom: 10px;
+        }
+        .review-item:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .review-title {
+            font-size: 13px;
+            color: #A45494;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        .review-value {
+            font-size: 16px;
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        /* Кнопки */
         .btn-container {
             margin-top: 35px;
         }
@@ -171,12 +208,26 @@
             font-weight: 500;
         }
 
+        .btn-secondary {
+            width: 100%;
+            background-color: #BDB2C4;
+            color: #000000;
+            border: none;
+            border-radius: 15px;
+            padding: 15px;
+            font-size: 18px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
         .btn-next:disabled {
             opacity: 0.5;
             cursor: not-allowed;
         }
 
-        /* Системные классы управления экранами */
+        /* Экраны */
         .screen {
             display: none;
         }
@@ -201,7 +252,7 @@
         <div class="progress-container">
             <div class="progress-text">
                 <span>Ваш прогресс</span>
-                <span id="progress-val">0%</span>
+                <span id="progress-val">0/3</span>
             </div>
             <div class="progress-bar-bg">
                 <div class="progress-bar-fill" id="progress-bar"></div>
@@ -214,15 +265,16 @@
         <div class="screen" id="screen-1">
             <div>
                 <p>Уважаемый коллега!</p>
-                <p class="bold-text" style="font-size: 18px; margin-top: 15px;">Команда Nutricia рада приветствовать вас на конгрессе «Нейрореабилитация 2026».</p>
+                <p style="margin-top: 15px;">Команда <span class="bold-text">Nutricia</span> рада приветствовать вас на конгрессе «Нейрореабилитация 2026».</p>
                 <p style="margin-top: 20px;">Вы точно знаете, что в процессе реабилитации после инсульта важна каждая деталь.</p>
-                <p>Сегодня мы предлагаем вам сыграть в игру и собрать идеальную <span class="bold-text">«Формулу Восстановления»</span> для ваших пациентов.</p>
+                <p>Сегодня мы предлагаем вам сыграть в игру и собрать эффективную <span class="bold-text">«Формулу Восстановления»</span> для ваших пациентов.</p>
                 
                 <ul class="list-instruction">
                     <li><span class="bold-text">Как играть:</span></li>
                     <li>1. в течение дня выполните <span class="bold-text">три задания</span></li>
                     <li>2. за каждое выполненное задание получите по одному <span class="bold-text">кодовому слову</span></li>
-                    <li>3. введите кодовые слова и получите <span class="bold-text">подарок на стенде Nutricia</span></li>
+                    <li>3. введите правильно все кодовые слова и получите <span class="bold-text">ПРИЗ от Nutricia</span> на стенде</li>
+                    <li>4. каждый участник получит электронную версию <span class="bold-text">Справочника по продуктам Nutricia.</span></li>
                 </ul>
             </div>
             <div class="btn-container">
@@ -248,6 +300,7 @@
                     <input type="text" class="code-input" id="code-1" placeholder="Введите Кодовое слово №1....">
                     <div class="error-msg" id="error-1">Пожалуйста, введите кодовое слово</div>
                 </div>
+                <p class="hint-text">Будьте внимательны при введении кодовых слов!<br>Опечатки будут засчитаны как ошибка.</p>
             </div>
             <div class="btn-container">
                 <button class="btn-next" onclick="validateAndNext('code-1', 'error-1', 4)">Далее</button>
@@ -257,10 +310,8 @@
         <div class="screen" id="screen-4">
             <div>
                 <h2 class="bold-text">Задание №2</h2>
-                <p>Посетите симпозиум</p>
-                <p class="bold-text" style="margin-top: 20px; font-size: 17px;">«Трансформация подходов к реабилитации после инсульта: клиническая ценность протокола «Центрис» в профилактике инвалидизации»</p>
-                <p style="margin-top: 20px;">8 июня (пн)<br><span class="bold-text">16:00-17:30</span><br><span class="bold-text">Зал «Толстой»</span></p>
-                <p style="margin-top: 25px;">Кодовое слово №2 вам подскажут эксперты. Оно появится на одном из финальных слайдов, следите внимательно!</p>
+                <p>Загляните на стенд Nutricia в выставочной зоне и узнайте больше о нутритивной поддержке и ее роли в реабилитации после инсульта.</p>
+                <p style="margin-top: 20px;">Кодовое слово №2 вам сообщат сотрудники Nutricia.</p>
             </div>
             <div class="btn-container">
                 <button class="btn-next" onclick="nextScreen(5)">Далее</button>
@@ -273,6 +324,7 @@
                     <input type="text" class="code-input" id="code-2" placeholder="Введите Кодовое слово №2....">
                     <div class="error-msg" id="error-2">Пожалуйста, введите кодовое слово</div>
                 </div>
+                <p class="hint-text">Будьте внимательны при введении кодовых слов!<br>Опечатки будут засчитаны как ошибка.</p>
             </div>
             <div class="btn-container">
                 <button class="btn-next" onclick="validateAndNext('code-2', 'error-2', 6)">Далее</button>
@@ -283,8 +335,10 @@
             <div>
                 <h2 class="bold-text">Задание №3</h2>
                 <p class="bold-text">Финишная прямая!</p>
-                <p style="margin-top: 20px;">Загляните на стенд Nutricia в выставочной зоне и разгадайте экспресс-ребус. Он зашифровывает финальную цель любой реабилитации.</p>
-                <p style="margin-top: 20px;">Это и будет Кодовое слово №3</p>
+                <p style="margin-top: 15px;">Посетите симпозиум</p>
+                <p class="bold-text" style="margin-top: 15px; font-size: 16px;">«Трансформация подходов к реабилитации после инсульта: клиническая ценность протокола «Центрис» в профилактике инвалидизации»</p>
+                <p style="margin-top: 15px;">8 июня (пн)<br><span class="bold-text">16:00-17:30</span><br><span class="bold-text">Зал «Толстой»</span></p>
+                <p style="margin-top: 20px;">Кодовое слово №3 вам подскажут эксперты. Оно появится на одном из финальных слайдов, следите внимательно!</p>
             </div>
             <div class="btn-container">
                 <button class="btn-next" onclick="nextScreen(7)">Далее</button>
@@ -297,28 +351,59 @@
                     <input type="text" class="code-input" id="code-3" placeholder="Введите Кодовое слово №3....">
                     <div class="error-msg" id="error-3">Пожалуйста, введите кодовое слово</div>
                 </div>
+                <p class="hint-text">Будьте внимательны при введении кодовых слов!<br>Опечатки будут засчитаны как ошибка.</p>
             </div>
             <div class="btn-container">
-                <button class="btn-next" onclick="checkFinalResult()">Далее</button>
+                <button class="btn-next" onclick="validateAndPrepareReview()">Далее</button>
             </div>
         </div>
 
         <div class="screen" id="screen-8">
             <div>
-                <h2 class="bold-text" style="color: #51267B;">Поздравляем!</h2>
-                <p>Вы верно собрали формулу:</p>
+                <h2 class="bold-text">Проверьте ваши ответы</h2>
+                <p>Перед отправкой убедитесь, что все кодовые слова записаны без ошибок и опечаток:</p>
+                
+                <div class="review-box">
+                    <div class="review-item">
+                        <div class="review-title">Кодовое слово №1</div>
+                        <div class="review-value" id="review-code-1">—</div>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-title">Кодовое слово №2</div>
+                        <div class="review-value" id="review-code-2">—</div>
+                    </div>
+                    <div class="review-item">
+                        <div class="review-title">Кодовое слово №3</div>
+                        <div class="review-value" id="review-code-3">—</div>
+                    </div>
+                </div>
+            </div>
+            <div class="btn-container">
+                <button class="btn-secondary" onclick="nextScreen(3)">Назад (исправить)</button>
+                <button class="btn-next" style="background-color: #A45494; color: #FFF;" onclick="checkFinalResult()">Узнать результат</button>
+            </div>
+        </div>
+
+        <div class="screen" id="screen-9">
+            <div>
+                <h2 class="bold-text">Поздравляем!</h2>
+                <p style="margin-top: 15px;">Вы верно собрали формулу:</p>
                 <p class="bold-text" style="font-size: 18px; margin: 20px 0; color: #A45494;">«Nutridrink улучшает восстановление».</p>
                 <p>Покажите этот экран нашему сотруднику на стенде прямо сейчас и заберите ваш заслуженный подарок.</p>
+                <p style="margin-top: 20px;">А чтобы ваша клиническая практика всегда опиралась на точные данные, мы подготовили для вас также <span class="bold-text">Справочник по продуктам Nutricia</span>.</p>
+                <p style="margin-top: 20px;" class="bold-text">Обратите внимание:</p>
+                <p>• Ссылка на справочник будет отправлена на email, который вы указали в анкете.</p>
                 <p style="margin-top: 25px;" class="bold-text">Спасибо за ваш труд и активное участие!</p>
             </div>
             <div></div> 
         </div>
 
-        <div class="screen" id="screen-9">
+        <div class="screen" id="screen-10">
             <div>
                 <h2 class="bold-text">Формула требует точности!</h2>
-                <p>Похоже, один из элементов формулы был введен неверно. Но в медицине важен каждый опыт!</p>
-                <p style="margin-top: 20px;">Чтобы ваша клиническая практика всегда опиралась на точные данные, мы подготовили для вас <span class="bold-text">Полный электронный справочник по продуктам Nutricia</span>.</p>
+                <p style="margin-top: 15px;">Похоже, один из элементов формулы был введен неверно.</p>
+                <p class="bold-text" style="margin-top: 20px;">В медицине важен каждый опыт!</p>
+                <p style="margin-top: 20px;">Чтобы ваша клиническая практика всегда опиралась на точные данные, мы подготовили для вас <span class="bold-text">Справочник по продуктам Nutricia</span>.</p>
                 <p style="margin-top: 20px;" class="bold-text">Обратите внимание:</p>
                 <p>• Ссылка на справочник будет отправлена на email, который вы указали в анкете.</p>
                 <p style="margin-top: 25px;" class="bold-text">Спасибо, что провели этот день с Nutricia!</p>
@@ -330,22 +415,28 @@
 </div>
 
 <script>
-    // Правильные ответы эталоны (в нижнем регистре)
+    // Правильная эталонная комбинация
     const CORRECT_WORDS = {
         w1: "nutridrink",
         w2: "улучшает",
         w3: "восстановление"
     };
 
-    // Прогресс для каждого экрана
+    // Сопоставление шагов для визуального прогресс-бара
     const PROGRESS_MAP = {
-        1: 0, 2: 0, 3: 0,
-        4: 33, 5: 33,
-        6: 66, 7: 66,
-        8: 100, 9: 100
+        1: { text: "0/3", pct: 0 },
+        2: { text: "1/3", pct: 33 },
+        3: { text: "1/3", pct: 33 },
+        4: { text: "2/3", pct: 66 },
+        5: { text: "2/3", pct: 66 },
+        6: { text: "3/3", pct: 100 },
+        7: { text: "3/3", pct: 100 },
+        8: { text: "3/3", pct: 100 },
+        9: { text: "3/3", pct: 100 },
+        10: { text: "3/3", pct: 100 }
     };
 
-    // Основная функция переключения экранов
+    // Навигационная функция
     function nextScreen(screenNum) {
         const screens = document.querySelectorAll('.screen');
         screens.forEach(s => s.classList.remove('active'));
@@ -359,34 +450,31 @@
         localStorage.setItem('nutricia_current_screen', screenNum);
     }
 
-    // Обновление прогресс-бара
+    // Рендеринг прогресса
     function updateProgressBar(screenNum) {
         const progressVal = document.getElementById('progress-val');
         const progressBar = document.getElementById('progress-bar');
         
         if (progressVal && progressBar) {
-            const percentage = PROGRESS_MAP[screenNum] || 0;
-            progressVal.innerText = percentage + '%';
-            progressBar.style.width = percentage + '%';
+            const currentSetup = PROGRESS_MAP[screenNum] || { text: "0/3", pct: 0 };
+            progressVal.innerText = currentSetup.text;
+            progressBar.style.width = currentSetup.pct + '%';
         }
     }
 
-    // Логика нажатия на анкету
+    // Активация кнопки далее на шаге анкеты
     function handleAnketaClick() {
         localStorage.setItem('nutricia_anketa_opened', 'true');
-        
-        // Разблокируем родную кнопку "Далее"
         const btnNext = document.getElementById('next-btn-2');
         if(btnNext) btnNext.removeAttribute('disabled');
     }
 
-    // Проверка пустых полей
+    // Проверка заполнения полей ввода
     function validateAndNext(inputId, errorId, nextScreenNum) {
         const inputEl = document.getElementById(inputId);
         const errorEl = document.getElementById(errorId);
         
         if(!inputEl || !errorEl) return;
-
         const inputVal = inputEl.value.trim();
 
         if (inputVal === "") {
@@ -398,13 +486,12 @@
         }
     }
 
-    // Финальный расчет результатов игры
-    function checkFinalResult() {
+    // Специфический перенос данных из инпутов на экран сверки №8
+    function validateAndPrepareReview() {
         const inputEl3 = document.getElementById('code-3');
         const errorEl3 = document.getElementById('error-3');
         
         if(!inputEl3 || !errorEl3) return;
-
         const inputVal3 = inputEl3.value.trim();
 
         if (inputVal3 === "") {
@@ -414,36 +501,50 @@
         errorEl3.style.display = "none";
         localStorage.setItem('nutricia_user_code-3', inputVal3);
 
+        // Наполняем текстовые контейнеры Экрана 8 актуальными значениями
+        document.getElementById('review-code-1').innerText = localStorage.getItem('nutricia_user_code-1') || "—";
+        document.getElementById('review-code-2').innerText = localStorage.getItem('nutricia_user_code-2') || "—";
+        document.getElementById('review-code-3').innerText = inputVal3;
+
+        nextScreen(8);
+    }
+
+    // Сверка результатов
+    function checkFinalResult() {
         const ans1 = (localStorage.getItem('nutricia_user_code-1') || "").toLowerCase().trim();
         const ans2 = (localStorage.getItem('nutricia_user_code-2') || "").toLowerCase().trim();
-        const ans3 = inputVal3.toLowerCase().trim();
+        const ans3 = (localStorage.getItem('nutricia_user_code-3') || "").toLowerCase().trim();
 
         if (ans1 === CORRECT_WORDS.w1 && ans2 === CORRECT_WORDS.w2 && ans3 === CORRECT_WORDS.w3) {
-            nextScreen(8);
+            nextScreen(9); // Успех
         } else {
-            nextScreen(9);
+            nextScreen(10); // Экран со справочником (ошибка)
         }
     }
 
-    // Проверка сохраненных данных при загрузке страницы
+    // Восстановление состояния при перезапуске сессии
     document.addEventListener("DOMContentLoaded", function() {
         const savedScreen = localStorage.getItem('nutricia_current_screen');
         const anketaOpened = localStorage.getItem('nutricia_anketa_opened');
         
-        // Заполняем поля, если они уже были введены ранее
         if(localStorage.getItem('nutricia_user_code-1')) document.getElementById('code-1').value = localStorage.getItem('nutricia_user_code-1');
         if(localStorage.getItem('nutricia_user_code-2')) document.getElementById('code-2').value = localStorage.getItem('nutricia_user_code-2');
         if(localStorage.getItem('nutricia_user_code-3')) document.getElementById('code-3').value = localStorage.getItem('nutricia_user_code-3');
 
-        // Если анкета уже открывалась ранее, кнопка "Далее" сразу активна
         if (anketaOpened === 'true') {
             const btnNext = document.getElementById('next-btn-2');
             if(btnNext) btnNext.removeAttribute('disabled');
         }
 
-        // Запускаем актуальный экран
         if (savedScreen) {
-            nextScreen(parseInt(savedScreen));
+            const screenInt = parseInt(savedScreen);
+            // Если сессия оборвалась на экране сверки, подгрузим туда текстовые значения заново
+            if(screenInt === 8) {
+                document.getElementById('review-code-1').innerText = localStorage.getItem('nutricia_user_code-1') || "—";
+                document.getElementById('review-code-2').innerText = localStorage.getItem('nutricia_user_code-2') || "—";
+                document.getElementById('review-code-3').innerText = localStorage.getItem('nutricia_user_code-3') || "—";
+            }
+            nextScreen(screenInt);
         } else {
             nextScreen(1);
         }
