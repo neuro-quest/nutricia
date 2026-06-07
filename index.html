@@ -142,7 +142,40 @@
             font-weight: bold;
         }
 
-        /* Блок проверки ответов на Экране 8 */
+        /* Квиз компоненты */
+        .quiz-options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        .quiz-option {
+            background-color: #FFFEFE;
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 18px 20px;
+            font-size: 16px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+        .quiz-option.selected {
+            border-color: #A45494;
+            background-color: #F6EDF5;
+            font-weight: bold;
+        }
+        .quiz-hint {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.4;
+            margin-top: auto;
+            padding-top: 15px;
+        }
+
+        /* Блок проверки ответов */
         .review-box {
             background-color: #FFFEFE;
             border-radius: 15px;
@@ -262,6 +295,7 @@
 
     <div class="content">
 
+        <!-- ЭКРАН 1: Приветствие -->
         <div class="screen" id="screen-1">
             <div>
                 <p>Уважаемый коллега!</p>
@@ -282,6 +316,7 @@
             </div>
         </div>
 
+        <!-- ЭКРАН 2: Задание 1 (Анкета) -->
         <div class="screen" id="screen-2">
             <div>
                 <h2 class="bold-text">Задание №1</h2>
@@ -294,6 +329,7 @@
             </div>
         </div>
 
+        <!-- ЭКРАН 3: Ввод слова 1 -->
         <div class="screen" id="screen-3">
             <div>
                 <div class="input-box">
@@ -307,31 +343,105 @@
             </div>
         </div>
 
+        <!-- ЭКРАН 4: Задание 2 — Анонс Квиза -->
         <div class="screen" id="screen-4">
             <div>
                 <h2 class="bold-text">Задание №2</h2>
-                <p>Загляните на стенд Nutricia в выставочной зоне и узнайте больше о нутритивной поддержке и ее роли в реабилитации после инсульта.</p>
-                <p style="margin-top: 20px;">Кодовое слово №2 вам сообщат сотрудники Nutricia.</p>
+                <p class="bold-text" style="margin-top: 15px;">Время квиза!</p>
+                <p>Предлагаем вам ответить на несколько вопросов.</p>
+                <p style="margin-top: 15px;">Подсказки для вас мы оставили на стенде Nutricia в выставочной зоне.</p>
+                <p>Загляните туда и наши эксперты с удовольствием помогут вам узнать больше о нутритивной поддержке и ее роли в реабилитации после инсульта.</p>
             </div>
             <div class="btn-container">
                 <button class="btn-next" onclick="nextScreen(5)">Далее</button>
             </div>
         </div>
 
+        <!-- ЭКРАН 5: Квиз — Вопрос 1 -->
         <div class="screen" id="screen-5">
             <div>
-                <div class="input-box">
-                    <input type="text" class="code-input" id="code-2" placeholder="Введите Кодовое слово №2....">
-                    <div class="error-msg" id="error-2">Пожалуйста, введите кодовое слово</div>
+                <h2 class="bold-text">Вопрос №1</h2>
+                <p>Сколько вкусов в линейке Nutridrink 200 мл?</p>
+                
+                <div class="quiz-options-container">
+                    <button class="quiz-option" onclick="selectQuizOption(1, 'right')">4 - банан, клубника, ваниль и шоколад</button>
+                    <button class="quiz-option" onclick="selectQuizOption(1, 'wrong1')">3 - банан, клубника, ваниль</button>
+                    <button class="quiz-option" onclick="selectQuizOption(1, 'wrong2')">2 - банан и ваниль</button>
                 </div>
-                <p class="hint-text">Будьте внимательны при введении кодовых слов!<br>Опечатки будут засчитаны как ошибка.</p>
+                
+                <div class="quiz-hint">Подсказки для вас мы оставили на стенде Nutricia в выставочной зоне. Загляните туда и наши эксперты с удовольствием помогут вам!</div>
             </div>
             <div class="btn-container">
-                <button class="btn-next" onclick="validateAndNext('code-2', 'error-2', 6)">Далее</button>
+                <button class="btn-next" id="quiz-btn-1" disabled onclick="nextScreen(6)">Далее</button>
             </div>
         </div>
 
+        <!-- ЭКРАН 6: Квиз — Вопрос 2 -->
         <div class="screen" id="screen-6">
+            <div>
+                <h2 class="bold-text">Вопрос №2</h2>
+                <p>Клинически доказано: применение Nutridrink 200 мл способствует снижению частоты инвалидизации...</p>
+                
+                <div class="quiz-options-container">
+                    <button class="quiz-option" onclick="selectQuizOption(2, 'wrong1')">в 1,5 раза</button>
+                    <button class="quiz-option" onclick="selectQuizOption(2, 'right')">в 2 раза</button>
+                    <button class="quiz-option" onclick="selectQuizOption(2, 'wrong2')">в 4 раза</button>
+                </div>
+                
+                <div class="quiz-hint">Подсказки для вас мы оставили на стенде Nutricia в выставочной зоне. Загляните туда и наши эксперты с удовольствием помогут вам!</div>
+            </div>
+            <div class="btn-container">
+                <button class="btn-next" id="quiz-btn-2" disabled onclick="nextScreen(7)">Далее</button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 7: Квиз — Вопрос 3 -->
+        <div class="screen" id="screen-7">
+            <div>
+                <h2 class="bold-text">Вопрос №3</h2>
+                <p>Клинически доказано: применение Nutridrink 200 мл способствует достижению независимости в быту:</p>
+                
+                <div class="quiz-options-container">
+                    <button class="quiz-option" onclick="selectQuizOption(3, 'wrong1')">3% пациентов, получавших Nutridrink 200 мл, были независимы в быту к 90-му дню</button>
+                    <button class="quiz-option" onclick="selectQuizOption(3, 'wrong2')">7% пациентов, получавших Nutridrink 200 мл, были независимы в быту к 90-му дню</button>
+                    <button class="quiz-option" onclick="selectQuizOption(3, 'right')">37% пациентов, получавших Nutridrink 200 мл, достигли независимости в быту к 90-му дню</button>
+                </div>
+                
+                <div class="quiz-hint">Подсказки для вас мы оставили на стенде Nutricia в выставочной зоне. Загляните туда и наши эксперты с удовольствием помогут вам!</div>
+            </div>
+            <div class="btn-container">
+                <button class="btn-next" id="quiz-btn-3" disabled onclick="processQuizResult()">Далее</button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 8: Квиз — УСПЕХ (Выдаем слово) -->
+        <div class="screen" id="screen-8">
+            <div>
+                <h2 class="bold-text">Задание №2</h2>
+                <p>Вы блестяще справились с вопросами!</p>
+                <p style="margin-top: 30px;">Кодовое слово №2</p>
+                <p class="bold-text" style="font-size: 24px; color: #A45494; margin-top: 10px;">Улучшает</p>
+            </div>
+            <div class="btn-container">
+                <button class="btn-next" onclick="nextScreen(10)">Далее</button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 9: Квиз — ОШИБКА -->
+        <div class="screen" id="screen-9">
+            <div>
+                <h2 class="bold-text">Задание №2</h2>
+                <p class="bold-text" style="color: #d93025; font-size: 22px; margin-bottom: 20px;">Формула требует точности!</p>
+                <p>Похоже, один из ответов был выбран неверно.</p>
+                <p style="margin-top: 15px;">Попробуйте еще раз. Вы можете воспользоваться помощью наших экспертов на стенде!</p>
+            </div>
+            <div class="btn-container">
+                <button class="btn-next" onclick="resetQuizAndReturn()">Вернуться к вопросам</button>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 10: Задание 3 (Симпозиум) -->
+        <div class="screen" id="screen-10">
             <div>
                 <h2 class="bold-text">Задание №3</h2>
                 <p class="bold-text">Финишная прямая!</p>
@@ -341,11 +451,12 @@
                 <p style="margin-top: 20px;">Кодовое слово №3 вам подскажут эксперты. Оно появится на одном из финальных слайдов, следите внимательно!</p>
             </div>
             <div class="btn-container">
-                <button class="btn-next" onclick="nextScreen(7)">Далее</button>
+                <button class="btn-next" onclick="nextScreen(11)">Далее</button>
             </div>
         </div>
 
-        <div class="screen" id="screen-7">
+        <!-- ЭКРАН 11: Ввод слова 3 -->
+        <div class="screen" id="screen-11">
             <div>
                 <div class="input-box">
                     <input type="text" class="code-input" id="code-3" placeholder="Введите Кодовое слово №3....">
@@ -358,11 +469,10 @@
             </div>
         </div>
 
-        <div class="screen" id="screen-8">
+        <!-- ЭКРАН 12: Проверка введенных слов перед финишем -->
+        <div class="screen" id="screen-12">
             <div>
-                <h2 class="bold-text">Проверьте ваши ответы</h2>
-                <p>Перед отправкой убедитесь, что все кодовые слова записаны без ошибок и опечаток:</p>
-                
+                <h2 class="bold-text">Ваша «Формула Восстановления»</h2>
                 <div class="review-box">
                     <div class="review-item">
                         <div class="review-title">Кодовое слово №1</div>
@@ -377,14 +487,17 @@
                         <div class="review-value" id="review-code-3">—</div>
                     </div>
                 </div>
+                <p class="hint-text" style="margin-top: 20px;">Если вы хотите доработать формулу и изменить ответ на один из вопросов, воспользуйтесь кнопкой <b>"Назад"</b>.</p>
+                <p class="hint-text">Если вы уверены в своем ответе, нажмите на кнопку <b>"Узнать результат"</b></p>
             </div>
             <div class="btn-container">
-                <button class="btn-secondary" onclick="nextScreen(3)">Назад (исправить)</button>
+                <button class="btn-secondary" onclick="nextScreen(3)">Назад</button>
                 <button class="btn-next" style="background-color: #A45494; color: #FFF;" onclick="checkFinalResult()">Узнать результат</button>
             </div>
         </div>
 
-        <div class="screen" id="screen-9">
+        <!-- ЭКРАН 13: УСПЕХ (Все верно) -->
+        <div class="screen" id="screen-13">
             <div>
                 <h2 class="bold-text">Поздравляем!</h2>
                 <p style="margin-top: 15px;">Вы верно собрали формулу:</p>
@@ -398,7 +511,8 @@
             <div></div> 
         </div>
 
-        <div class="screen" id="screen-10">
+        <!-- ЭКРАН 14: ОШИБКА (Есть несовпадения в финале) -->
+        <div class="screen" id="screen-14">
             <div>
                 <h2 class="bold-text">Формула требует точности!</h2>
                 <p style="margin-top: 15px;">Похоже, один из элементов формулы был введен неверно.</p>
@@ -415,28 +529,33 @@
 </div>
 
 <script>
-    // Правильная эталонная комбинация
     const CORRECT_WORDS = {
         w1: "nutridrink",
         w2: "улучшает",
         w3: "восстановление"
     };
 
-    // Сопоставление шагов для визуального прогресс-бара
+    // Глобальный объект хранения ответов текущей сессии квиза
+    let userQuizAnswers = { 1: null, 2: null, 3: null };
+
+    // Новая карта прогресса с учетом квиза (всего 14 экранов)
     const PROGRESS_MAP = {
-        1: { text: "0/3", pct: 0 },
-        2: { text: "1/3", pct: 33 },
-        3: { text: "1/3", pct: 33 },
-        4: { text: "2/3", pct: 66 },
-        5: { text: "2/3", pct: 66 },
-        6: { text: "3/3", pct: 100 },
-        7: { text: "3/3", pct: 100 },
-        8: { text: "3/3", pct: 100 },
-        9: { text: "3/3", pct: 100 },
-        10: { text: "3/3", pct: 100 }
+        1:  { text: "0/3", pct: 0 },
+        2:  { text: "1/3", pct: 33 },
+        3:  { text: "1/3", pct: 33 },
+        4:  { text: "2/3", pct: 66 }, // Анонс квиза
+        5:  { text: "2/3", pct: 66 }, // Вопрос 1
+        6:  { text: "2/3", pct: 66 }, // Вопрос 2
+        7:  { text: "2/3", pct: 66 }, // Вопрос 3
+        8:  { text: "2/3", pct: 66 }, // Успех квиза
+        9:  { text: "2/3", pct: 66 }, // Ошибка квиза
+        10: { text: "3/3", pct: 100 }, // Описание симпозиума
+        11: { text: "3/3", pct: 100 }, // Ввод слова 3
+        12: { text: "3/3", pct: 100 }, // Экран проверки ответов
+        13: { text: "3/3", pct: 100 },
+        14: { text: "3/3", pct: 100 }
     };
 
-    // Навигационная функция
     function nextScreen(screenNum) {
         const screens = document.querySelectorAll('.screen');
         screens.forEach(s => s.classList.remove('active'));
@@ -450,7 +569,6 @@
         localStorage.setItem('nutricia_current_screen', screenNum);
     }
 
-    // Рендеринг прогресса
     function updateProgressBar(screenNum) {
         const progressVal = document.getElementById('progress-val');
         const progressBar = document.getElementById('progress-bar');
@@ -462,14 +580,12 @@
         }
     }
 
-    // Активация кнопки далее на шаге анкеты
     function handleAnketaClick() {
         localStorage.setItem('nutricia_anketa_opened', 'true');
         const btnNext = document.getElementById('next-btn-2');
         if(btnNext) btnNext.removeAttribute('disabled');
     }
 
-    // Проверка заполнения полей ввода
     function validateAndNext(inputId, errorId, nextScreenNum) {
         const inputEl = document.getElementById(inputId);
         const errorEl = document.getElementById(errorId);
@@ -486,7 +602,52 @@
         }
     }
 
-    // Специфический перенос данных из инпутов на экран сверки №8
+    // Обработка выбора ответа в квизе
+    function selectQuizOption(questionNum, val) {
+        const screenEl = document.getElementById(`screen-${questionNum + 4}`);
+        const options = screenEl.querySelectorAll('.quiz-option');
+        
+        options.forEach(opt => opt.classList.remove('selected'));
+        
+        // Подсвечиваем выбранный элемент
+        event.target.classList.add('selected');
+        
+        userQuizAnswers[questionNum] = val;
+        
+        // Активируем кнопку Далее для этого вопроса
+        const nextBtn = document.getElementById(`quiz-btn-${questionNum}`);
+        if(nextBtn) nextBtn.removeAttribute('disabled');
+    }
+
+    // Проверка результатов квиза после 3 вопроса
+    function processQuizResult() {
+        if (userQuizAnswers[1] === 'right' && userQuizAnswers[2] === 'right' && userQuizAnswers[3] === 'right') {
+            // Если всё верно — автоматически записываем слово №2 в базу данных
+            localStorage.setItem('nutricia_user_code-2', CORRECT_WORDS.w2);
+            nextScreen(8);
+        } else {
+            nextScreen(9);
+        }
+    }
+
+    // Возврат к квизу при ошибке
+    function resetQuizAndReturn() {
+        userQuizAnswers = { 1: null, 2: null, 3: null };
+        
+        // Сбрасываем визуальное состояние кнопок квиза
+        const allOptions = document.querySelectorAll('.quiz-option');
+        allOptions.forEach(opt => opt.classList.remove('selected'));
+        
+        const btn1 = document.getElementById('quiz-btn-1');
+        const btn2 = document.getElementById('quiz-btn-2');
+        const btn3 = document.getElementById('quiz-btn-3');
+        if(btn1) btn1.setAttribute('disabled', 'true');
+        if(btn2) btn2.setAttribute('disabled', 'true');
+        if(btn3) btn3.setAttribute('disabled', 'true');
+
+        nextScreen(4);
+    }
+
     function validateAndPrepareReview() {
         const inputEl3 = document.getElementById('code-3');
         const errorEl3 = document.getElementById('error-3');
@@ -501,34 +662,30 @@
         errorEl3.style.display = "none";
         localStorage.setItem('nutricia_user_code-3', inputVal3);
 
-        // Наполняем текстовые контейнеры Экрана 8 актуальными значениями
         document.getElementById('review-code-1').innerText = localStorage.getItem('nutricia_user_code-1') || "—";
         document.getElementById('review-code-2').innerText = localStorage.getItem('nutricia_user_code-2') || "—";
         document.getElementById('review-code-3').innerText = inputVal3;
 
-        nextScreen(8);
+        nextScreen(12);
     }
 
-    // Сверка результатов
     function checkFinalResult() {
         const ans1 = (localStorage.getItem('nutricia_user_code-1') || "").toLowerCase().trim();
         const ans2 = (localStorage.getItem('nutricia_user_code-2') || "").toLowerCase().trim();
         const ans3 = (localStorage.getItem('nutricia_user_code-3') || "").toLowerCase().trim();
 
         if (ans1 === CORRECT_WORDS.w1 && ans2 === CORRECT_WORDS.w2 && ans3 === CORRECT_WORDS.w3) {
-            nextScreen(9); // Успех
+            nextScreen(13); // Успех
         } else {
-            nextScreen(10); // Экран со справочником (ошибка)
+            nextScreen(14); // Ошибка
         }
     }
 
-    // Восстановление состояния при перезапуске сессии
     document.addEventListener("DOMContentLoaded", function() {
         const savedScreen = localStorage.getItem('nutricia_current_screen');
         const anketaOpened = localStorage.getItem('nutricia_anketa_opened');
         
         if(localStorage.getItem('nutricia_user_code-1')) document.getElementById('code-1').value = localStorage.getItem('nutricia_user_code-1');
-        if(localStorage.getItem('nutricia_user_code-2')) document.getElementById('code-2').value = localStorage.getItem('nutricia_user_code-2');
         if(localStorage.getItem('nutricia_user_code-3')) document.getElementById('code-3').value = localStorage.getItem('nutricia_user_code-3');
 
         if (anketaOpened === 'true') {
@@ -538,13 +695,17 @@
 
         if (savedScreen) {
             const screenInt = parseInt(savedScreen);
-            // Если сессия оборвалась на экране сверки, подгрузим туда текстовые значения заново
-            if(screenInt === 8) {
+            if(screenInt === 12) {
                 document.getElementById('review-code-1').innerText = localStorage.getItem('nutricia_user_code-1') || "—";
                 document.getElementById('review-code-2').innerText = localStorage.getItem('nutricia_user_code-2') || "—";
                 document.getElementById('review-code-3').innerText = localStorage.getItem('nutricia_user_code-3') || "—";
             }
-            nextScreen(screenInt);
+            // Защита от зависания сессии внутри экранов самого квиза при перезагрузке страницы
+            if(screenInt >= 5 && screenInt <= 7) {
+                nextScreen(4);
+            } else {
+                nextScreen(screenInt);
+            }
         } else {
             nextScreen(1);
         }
